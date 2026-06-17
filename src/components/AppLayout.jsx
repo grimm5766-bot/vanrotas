@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   BatteryFull,
@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   CreditCard,
   Home,
+  LogOut,
   MapPinned,
   Route,
   Settings,
@@ -13,6 +14,7 @@ import {
   UsersRound,
   Wifi,
 } from "lucide-react";
+import { useAuth } from "../auth/useAuth.js";
 import { BottomNav } from "./BottomNav.jsx";
 import { RoleTabs } from "./RoleTabs.jsx";
 import { useRouteMeta } from "../hooks/useRouteMeta.js";
@@ -54,6 +56,13 @@ function StatusBar() {
 
 function Hero() {
   const { meta } = useRouteMeta();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
+  }
 
   return (
     <header className="app-hero">
@@ -62,6 +71,10 @@ function Hero() {
         <h1>{meta.title}</h1>
         <span>{meta.subtitle}</span>
       </div>
+      <button className="hero-action" onClick={handleLogout} title="Sair" type="button">
+        <LogOut size={18} aria-hidden="true" />
+        <span>Sair</span>
+      </button>
     </header>
   );
 }
